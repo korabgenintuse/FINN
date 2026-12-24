@@ -1,0 +1,21 @@
+{
+  "name": "finn",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Finn: the Finnoil loyalty card. Collect points, get a free coffee.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "add-worker": "node src/add-worker.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "jsbarcode": "^3.12.3",
+    "zxing-wasm": "^3.1.9"
+  }
+}
