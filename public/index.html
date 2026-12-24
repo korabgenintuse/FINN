@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b3b3c">
+  <title>Finn | Finnoil loyalty card</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/vendor/barcode.js" defer></script>
+  <script src="/customer.js" type="module"></script>
+</head>
+<body>
+  <header class="bar">
+    <span class="logo">Finn</span>
+    <button id="logout" class="quiet" hidden>Log out</button>
+  </header>
+
+  <main id="welcome" class="welcome" hidden>
+    <section>
+      <h1>Your next coffee is on Finnoil.</h1>
+      <p class="lead">Show your barcode at the counter to collect points. Collect enough and you get a free coffee.</p>
+    </section>
+    <form id="auth" class="panel">
+      <h2 id="auth-title">Get your card</h2>
+      <label id="name-field">Name <input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>Email <input name="email" type="email" autocomplete="email" required></label>
+      <label>Password <input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+      <p id="auth-error" class="error" role="alert"></p>
+      <button id="auth-submit" class="primary">Create my card</button>
+      <button id="auth-switch" type="button" class="quiet">I already have a card</button>
+    </form>
+  </main>
+
+  <main id="card-page" class="column" hidden>
+    <h1 id="hello"></h1>
+    <section class="card" aria-label="Your Finn card">
+      <div class="card-top">
+        <div>
+          <p class="points"><span id="points"></span> <small>points</small></p>
+          <p id="progress-text"></p>
+        </div>
+        <svg class="cup" viewBox="0 0 80 80" aria-hidden="true">
+          <defs><clipPath id="cup-shape"><path d="M12 18h44v30a16 16 0 0 1-16 16H28a16 16 0 0 1-16-16z"/></clipPath></defs>
+          <rect id="cup-fill" x="12" y="18" width="44" height="46" clip-path="url(#cup-shape)"/>
+          <path class="cup-line" d="M12 18h44v30a16 16 0 0 1-16 16H28a16 16 0 0 1-16-16zM56 26h5a9 9 0 0 1 0 18h-5M8 73h52"/>
+        </svg>
+      </div>
+      <div class="code"><svg id="barcode" role="img" aria-label="Your barcode"></svg></div>
+    </section>
+    <p class="hint">Show this to the worker at the counter. Turn your screen brightness up if it won't scan.</p>
+    <section>
+      <h2>Recent activity</h2>
+      <ul id="history" class="history"></ul>
+    </section>
+  </main>
+  <p id="page-error" class="error column" role="alert"></p>
+</body>
+</html>

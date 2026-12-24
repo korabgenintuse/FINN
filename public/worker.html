@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b3b3c">
+  <title>Scan cards | Finn</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/vendor/scanner.js" defer></script>
+  <script src="/worker.js" type="module"></script>
+</head>
+<body>
+  <header class="bar">
+    <span class="logo">Finn</span>
+    <button id="logout" class="quiet">Log out</button>
+  </header>
+  <main id="scan-page" class="column" hidden>
+    <h1>Scan a card</h1>
+    <fieldset class="modes">
+      <legend>What is this scan for?</legend>
+      <label><input type="radio" name="kind" value="earn" checked><span>Add <b id="earn-points"></b> points</span></label>
+      <label><input type="radio" name="kind" value="coffee"><span>Free coffee</span></label>
+    </fieldset>
+    <div id="result" class="result" role="status">Ready to scan.</div>
+    <div id="camera" class="camera" hidden><video id="video" muted playsinline></video></div>
+    <button id="camera-toggle" class="primary">Start camera</button>
+    <form id="manual" class="manual">
+      <label for="code">Or use a handheld scanner, or type the number</label>
+      <div><input id="code" inputmode="numeric" autocomplete="off" required><button class="secondary">Submit</button></div>
+    </form>
+  </main>
+  <p id="page-error" class="error column" role="alert"></p>
+</body>
+</html>
